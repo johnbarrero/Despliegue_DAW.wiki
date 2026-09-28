@@ -1,3 +1,3 @@
-* [Home] (Home) # RA1
+* [Home] (Home) 
 
 ## Instalar del entorno por el servidor Web
