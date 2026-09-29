@@ -32,6 +32,6 @@ network:
 
 * Comprobar que los cambios se han aplicado en el terminal fuera de VMWare: ssh johnbarrero@192.168.147.129
 
-* Instalar Docker
-  *
+* Instalar Docker: https://docs.docker.com/engine/install/ubuntu/
+  * Eliminar los archivos no oficiales o versiones antiguas de Docker
 
