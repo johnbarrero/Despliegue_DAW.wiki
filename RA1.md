@@ -6,7 +6,7 @@
   * Usuario: johnbarrero
   * Nombre del servidor: johnserver
 
-* MARCAR CASILLA PARA INSTALAR OPEN SSH SERVER
+* **MARCAR CASILLA PARA INSTALAR OPEN SSH SERVER**
 
 * Configurar la IP estática por Netplan
 
