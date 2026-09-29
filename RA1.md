@@ -33,5 +33,5 @@ network:
 * Comprobar que los cambios se han aplicado en el terminal fuera de VMWare: ssh johnbarrero@192.168.147.129
 
 * Instalar Docker
- * fwefw
+  *
 
