@@ -1,16 +1,23 @@
- # Instalar del entorno por el servidor Web
+# Instalación del entorno para el servidor Web
 
-* Instalar Ubuntu Server (Ubuntu 26.04.1 LTS)
-* Configurar el usuario
-  * Nombre: John
-  * Usuario: johnbarrero
-  * Nombre del servidor: johnserver
+Configuración inicial para la máquina virtual Ubuntu Server y Docker.
 
-* **MARCAR CASILLA PARA INSTALAR OPEN SSH SERVER**
+---
+## 1. Instalación inicial de Ubuntu Server
+* **Versión:** Ubuntu Server 26.04.1 LTS
+* **Datos del usuario:**
+  * Nombre: `John`
+  * Usuario: `johnbarrero`
+  * Nombre del servidor: `johnserver`
 
-* Configurar la IP estática por Netplan: sudo nano /etc/netplan/00-installer-config.yaml
-  * Modificar el archivo
+* **Importante:** Marcar la casilla para instalar **OpenSSH Server** durante el asistente.
 
+## 2. Configurar IP estática con Netplan
+  #### Modificar el archivo de configuración de red:
+```bash
+   sudo nano /etc/netplan/00-installer-config.yaml
+```
+```
 network:
   ethernets:
     ens33:
@@ -27,15 +34,23 @@ network:
       nameservers:
         addresses: [8.8.8.8, 1.1.1.1]
   version: 2
+```
 
-  * Aplicar los cambios: sudo netplan apply
+  #### Aplicar los cambios
+```
+sudo netplan apply
+```
 
-* Comprobar que los cambios se han aplicado en el terminal fuera de VMWare: ssh johnbarrero@192.168.147.129
-
-* Instalar Docker: https://docs.docker.com/engine/install/ubuntu/
-  * Eliminar los archivos no oficiales o versiones antiguas de Docker: 
+#### Comprobar que los cambios se han aplicado en el terminal fuera de VMWare
+```
+ ssh johnbarrero@192.168.147.129
+```
+## 3. Instalación de Docker
+[Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/)  
+#### Eliminar los archivos no oficiales o versiones antiguas de Docker
+```
     sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc docker-buildx podman-docker containerd runc | cut -f1)
-
+```
  * Instalar usando el repositorio apt
   * Configuración del repositorio apt de Docker.
 
