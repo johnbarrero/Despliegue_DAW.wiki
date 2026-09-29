@@ -47,7 +47,8 @@ sudo netplan apply
 ```
 ## 3. Instalación de Docker
 [Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/)  
-#### Eliminar los archivos no oficiales o versiones antiguas de Docker
+
+ **Eliminar versiones previas**
 ```
     sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc docker-buildx podman-docker containerd runc | cut -f1)
 ```
