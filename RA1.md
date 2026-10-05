@@ -83,4 +83,11 @@ Actualizar la lista de paquetes para indexar Docker:
 
 ---
 
-#
+## Instalación nginx
+Crear el directorio: mkdir -p /opt/nginx-server 
+
+Desde el directorio: cd /opt/nginx-server
+
+Crear el directorio: mkdir -p html
+
+Crear el archivo docker-compose.yml :
