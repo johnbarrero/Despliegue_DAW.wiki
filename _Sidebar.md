@@ -1,6 +1,6 @@
 * [Home](Home) 
 
-* [RA1}
+* [RA1]
   * [[Instalación del entorno|RA1]]
 * [RA2](RA2)
 * [RA3](RA3)
