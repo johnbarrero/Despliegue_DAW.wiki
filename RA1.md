@@ -118,7 +118,7 @@ services:
  ```bash
  sudo chown -R johnbarrero:johnbarrero /opt/nginx-server/html
  ```
-Iniciar los servicios de docker
+Iniciar los servicios de Docker
 ```
 docker compose up -d
 ```
