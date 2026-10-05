@@ -97,4 +97,7 @@ Desde el directorio: cd /opt/nginx-server crear el archivo de configuración doc
 mkdir -p html
 ```
 
-Crear el archivo docker-compose.yml :
+Crear el archivo docker-compose.yml 
+```
+nano docker-compose.yml
+```
