@@ -122,3 +122,5 @@ Iniciar los servicios de Docker
 ```
 docker compose up -d
 ```
+
+Comprobar con WinSCP
