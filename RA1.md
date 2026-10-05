@@ -113,3 +113,8 @@ services:
     volumes:
       - ./html:/usr/share/nginx/html
 ```
+**Importante:** Recuerda asignar los permisos de la carpeta `html` a tu usuario para poder modificar los archivos:
+
+ ```bash
+ sudo chown -R johnbarrero:johnbarrero /opt/nginx-server/html
+ ```
