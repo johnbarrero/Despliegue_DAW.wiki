@@ -122,5 +122,10 @@ Iniciar los servicios de Docker
 ```
 docker compose up -d
 ```
+### Comprobación y subida de archivos (WinSCP)
 
-Comprobar con WinSCP
+Para verificar la conexión y subir contenido web al servidor mediante SFTP:
+
+1. Conectarse por **SFTP** a la IP del servidor con el usuario y contraseña.
+2. Navegar a la ruta: `/opt/nginx-server/html/`
+3. Subir el archivo `index.html` para comprobar que se transfieren los archivos y se aplican los permisos correctamente.
