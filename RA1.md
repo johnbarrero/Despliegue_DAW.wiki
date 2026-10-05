@@ -90,7 +90,7 @@ Crear la estructura de carpetas y acceder al directorio del proyecto:
 ```bash
 sudo mkdir -p /opt/nginx-server/html
 cd /opt/nginx-server
-
+```
 Desde el directorio: cd /opt/nginx-server
 
 Crear el archivo de configuración docker-compose.yml:
