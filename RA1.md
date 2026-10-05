@@ -101,4 +101,15 @@ Crear el archivo docker-compose.yml
 ```
 nano docker-compose.yml
 ```
-<img width="310" height="192" alt="Captura de pantalla 2026-10-05 163102" src="https://github.com/user-attachments/assets/32058a73-8a07-4af6-8f03-a90e75fd21e0" />
+```
+services:
+  web:
+    image: nginx:latest
+    container_name: nginx-web
+    ports:
+      - "80:80"
+      - "443:443"
+    restart: always
+    volumes:
+      - ./html:/usr/share/nginx/html
+```
