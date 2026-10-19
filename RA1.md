@@ -149,7 +149,6 @@ sudo nano docker-compose.yml
 
 Dentro del `docker-compose.yml`:
 
-> ## `docker-compose.yml`
 > ```yaml
 > services:
 >   portainer:
