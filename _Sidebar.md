@@ -2,7 +2,7 @@
 
 * [RA1](RA1)
   * [[Instalación del entorno|RA1]]
-  * [Instalación nginx](RA1#-instalacion-nginx)
+  * [Instalación nginx](RA1#--instalacion-nginx)
 * [RA2](RA2)
 * [RA3](RA3)
 * [RA4](RA4)
