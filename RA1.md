@@ -130,4 +130,4 @@ Para verificar la conexión y subir contenido web al servidor mediante SFTP:
 2. Navegar a la ruta: `/opt/nginx-server/html/`
 3. Subir un archivo html para comprobar que se transfieren los archivos y se aplican los permisos correctamente.
 
-##Instalación Portainer
+## Instalación Portainer
