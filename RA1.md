@@ -135,7 +135,6 @@ Para verificar la conexión y subir contenido web al servidor mediante SFTP:
 ### 1. Crear la carpeta y entrar
 sudo mkdir -p /opt/portainer
 cd /opt/portainer
-```
 
 ---
 
