@@ -131,3 +131,40 @@ Para verificar la conexión y subir contenido web al servidor mediante SFTP:
 3. Subir un archivo html para comprobar que se transfieren los archivos y se aplican los permisos correctamente.
 
 ## Instalación Portainer
+
+# Crear la carpeta y entrar
+sudo mkdir -p /opt/portainer
+cd /opt/portainer
+```
+
+---
+
+## 2. Configuració de Docker Compose
+
+Creació del fitxer de definició del servei:
+
+```bash
+sudo nano docker-compose.yml
+```
+
+Dentro del `docker-compose.yml`:
+
+> ## `docker-compose.yml`
+> ```yaml
+> services:
+>   portainer:
+>     image: portainer/portainer-ce:latest
+>     container_name: portainer
+>     restart: always
+>     ports:
+>       - "9443:9443"
+>       - "8000:8000"
+>       - "9000:9000"
+>     volumes:
+>       - /var/run/docker.sock:/var/run/docker.sock
+>       - portainer_data:/data
+>
+> volumes:
+>   portainer_data:
+>     driver: local
+> ```
