@@ -139,9 +139,9 @@ cd /opt/portainer
 
 ---
 
-## 2. Configuració de Docker Compose
+## 2. Configuración de Docker Compose
 
-Creació del fitxer de definició del servei:
+Creación del archivo de definición del servicio:
 
 ```bash
 sudo nano docker-compose.yml
