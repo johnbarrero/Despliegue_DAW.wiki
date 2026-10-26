@@ -133,9 +133,11 @@ Para verificar la conexión y subir contenido web al servidor mediante SFTP:
 ## Instalación Portainer
 
 ### 1. Crear la carpeta y entrar
-```sudo mkdir -p /opt/portainer```
+```bash
+sudo mkdir -p /opt/portainer
+```
+```bash
 cd /opt/portainer
-
 ---
 
 ### 2. Configuración de Docker Compose
