@@ -172,7 +172,7 @@ Dentro del `docker-compose.yml`:
 ---
 
 ### Desplegar
-bash ```
+```bash 
 docker compose up -d
 ```
 
