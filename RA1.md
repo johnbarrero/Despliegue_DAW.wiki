@@ -173,6 +173,6 @@ Dentro del `docker-compose.yml`:
 
 ### Desplegar
 ```bash 
-docker compose up -d
+sudo docker compose up -d
 ```
 
