@@ -138,6 +138,7 @@ sudo mkdir -p /opt/portainer
 ```
 ```bash
 cd /opt/portainer
+```
 ---
 
 ### 2. Configuración de Docker Compose
