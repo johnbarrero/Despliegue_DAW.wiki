@@ -176,3 +176,7 @@ Dentro del `docker-compose.yml`:
 sudo docker compose up -d
 ```
 
+Cuando entre en el servicio de Portainer ```(ip+puerto)``` Pedirá un token.
+```bash
+docker logs portainer | grep setup_token
+```
