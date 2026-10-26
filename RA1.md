@@ -169,3 +169,10 @@ Dentro del `docker-compose.yml`:
 >   portainer_data:
 >     driver: local
 > ```
+---
+
+###Desplegar
+bash ```
+docker compose up -d
+```
+
