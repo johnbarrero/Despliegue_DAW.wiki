@@ -133,7 +133,7 @@ Para verificar la conexión y subir contenido web al servidor mediante SFTP:
 ## Instalación Portainer
 
 ### 1. Crear la carpeta y entrar
-``sudo mkdir -p /opt/portainer```
+```sudo mkdir -p /opt/portainer```
 cd /opt/portainer
 
 ---
