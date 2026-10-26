@@ -171,7 +171,7 @@ Dentro del `docker-compose.yml`:
 > ```
 ---
 
-###Desplegar
+### Desplegar
 bash ```
 docker compose up -d
 ```
