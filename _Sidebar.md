@@ -3,7 +3,7 @@
 * [RA1](RA1)
   * [Instalación del entorno](RA1#Instalación-del-entorno)
   * [Instalación nginx](RA1#Instalación-nginx)
-  * [Instalación Portainer](RA#Instalación-Portainer)
+  * [Instalación Portainer](RA1#Instalación-Portainer)
 * [RA2](RA2)
 * [RA3](RA3)
 * [RA4](RA4)
