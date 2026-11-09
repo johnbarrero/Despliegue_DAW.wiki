@@ -186,3 +186,40 @@ Para acceder al portainer escribir la direccion y el host:
 ```bash
 http://192.168.147.130:9000
 ```
+---
+## Instalación MySQL
+
+### 1. Crear la carpeta y entrar
+```bash
+sudo mkdir -p /opt/mysql
+```
+```bash
+cd /opt/mysql
+```
+---
+### 2. Configuración de Docker Compose
+
+Creación del archivo de definición del servicio:
+
+```bash
+sudo nano docker-compose.yml
+```
+
+Dentro del `docker-compose.yml`:
+```yaml
+  services:
+    mysql:
+      image: mysql:latest
+      container_name: mysql-container
+      restart: always
+      environment:
+        MYSQL_ROOT_PASSWORD: la_teva_contrasenya_root_molt_segura
+        MYSQL_DATABASE: my_database
+        ports:
+          - "3306: 3306"
+        volumes:
+          - mysql_data:/var/lib/mysql
+
+  volumes:
+    mysql_data:
+```
