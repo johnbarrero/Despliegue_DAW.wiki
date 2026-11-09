@@ -180,3 +180,9 @@ Cuando entre en el servicio de Portainer ```(ip+puerto)``` Pedirá un token.
 ```bash
 docker logs portainer | grep setup_token
 ```
+
+Para acceder al portainer escribir la direccion y el host: 
+
+```bash
+http://192.168.147.130:9000
+```
