@@ -43,7 +43,7 @@ sudo netplan apply
 
 #### Comprobar que los cambios se han aplicado en el terminal fuera de VMWare
 ```
- ssh johnbarrero@192.168.147.129
+ ssh johnbarrero@192.168.147.130
 ```
 ## 3. Instalación de Docker
 [Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/)  
