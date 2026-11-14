@@ -225,3 +225,4 @@ Dentro del `docker-compose.yml`:
 ```
 Desplegar el servicio de Docker y comprobar que esta el contenedor en Portainer
 `Home > local > Containers`
+(Debería salir el contenedor en el menu de contenedores)
