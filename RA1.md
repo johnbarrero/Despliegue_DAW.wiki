@@ -223,3 +223,5 @@ Dentro del `docker-compose.yml`:
   volumes:
     mysql_data:
 ```
+Desplegar el servicio de Docker y comprobar que esta el contenedor en Portainer
+`Home > local > Containers`
