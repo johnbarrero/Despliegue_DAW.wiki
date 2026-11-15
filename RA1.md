@@ -255,11 +255,6 @@ Desplegar el servicio de Docker y comprobar que esta el contenedor en Portainer
         - "8080:80"
   volumes:
     mysql_data
-
-# Declaración de la red a nivel global (al final del archivo)
-networks:
-  red_db:
-    external: true
 ```
 
 
