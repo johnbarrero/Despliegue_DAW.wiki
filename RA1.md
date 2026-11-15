@@ -187,7 +187,7 @@ Para acceder al portainer escribir la direccion y el host:
 http://192.168.147.130:9000
 ```
 ---
-## Instalación MySQL
+## Instalación MySQL y phpMyAdmin
 
 ### 1. Crear la carpeta y entrar
 ```bash
