@@ -4,6 +4,7 @@
   * [Instalación del entorno](RA1#Instalación-del-entorno)
   * [Instalación nginx](RA1#Instalación-nginx)
   * [Instalación Portainer](RA1#Instalación-Portainer)
+  * [Instalación MySQL y phpMyAdmin](RA1#Instalación-MySQL-y-phpMyAdmin)
 * [RA2](RA2)
 * [RA3](RA3)
 * [RA4](RA4)
