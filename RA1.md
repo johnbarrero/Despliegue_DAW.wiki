@@ -257,6 +257,7 @@ Desplegar el servicio de Docker y comprobar que esta el contenedor en Portainer
     mysql_data
 ```
 
+Comprobar que se levanta el contenedor de phpmyadmin haciendo docker compose up -d
 
 *   **Creación de la red (Portainer):** Antes de levantar este archivo, debe ir al menú lateral **Networks** > **Add network** > Indicar el nombre (ej: `red_db`) > **Create the network**.
 *   `networks`: Dentro de cada servicio, especifica a qué red o redes virtuales se va a enchufar ese contenedor al arrancar.
