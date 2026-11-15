@@ -261,4 +261,4 @@ Desplegar el servicio de Docker y comprobar que esta el contenedor en Portainer
 *   **Creación de la red (Portainer):** Antes de levantar este archivo, debe ir al menú lateral **Networks** > **Add network** > Indicar el nombre (ej: `red_db`) > **Create the network**.
 *   `networks`: Dentro de cada servicio, especifica a qué red o redes virtuales se va a enchufar ese contenedor al arrancar.
 *   `external: true`: Le indica al motor de Docker que esta red ya ha sido creada por fuera (en este caso, por usted en Portainer) y que no debe intentar generarla desde cero, sino simplemente buscarla y usarla. 
-*   **Alternativa manual (Interfaz):** Si no utiliza el bloque `networks` en el código, deberá ir a la sección **Containers** en Portainer, entrar en cada contenedor, buscar la sección **Connected networks**, seleccionar la red creada y pulsar **Join network**.
+*   **Conexion de la red en los contenedores:** Ir a la sección **Containers** en Portainer, entrar en cada contenedor, buscar la sección **Connected networks**, seleccionar la red creada y pulsar **Join network**.
