@@ -232,18 +232,29 @@ Desplegar el servicio de Docker y comprobar que esta el contenedor en Portainer
 *   Se puede crear la red manualmente desde la interfaz de Portainer y luego indicarle al archivo de configuración (`.yaml`) que la utilice conectando ambos servicios a ella.
 
 ```yaml
-services:
-  mysql:
-    image: mysql:latest
-    # ... (resto de tu configuración) ...
-    networks:
-      - red_db
-
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    # ... (resto de tu configuración) ...
-    networks:
-      - red_db
+  services:
+    mysql:
+      image: mysql:latest
+      container_name: mysql-container
+      restart: always
+      environment:
+        MYSQL_ROOT_PASSWORD: Tebasperro1
+        MYSQL_DATABASE: my-database
+      ports:
+        - "3306:3306"
+      volumes:
+        - mysql_data:/var/lib/mysql
+    phpmyadmin:
+      image: phpmyadmin/phpmyadmin
+      container_name: phpmyadmin
+      restart: always
+      environment:
+        PMA_HOST: mysql
+        PMA_PORT: 3306
+      ports:
+        - "8080:80"
+  volumes:
+    mysql_data
 
 # Declaración de la red a nivel global (al final del archivo)
 networks:
