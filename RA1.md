@@ -238,7 +238,7 @@ Desplegar el servicio de Docker y comprobar que esta el contenedor en Portainer
       container_name: mysql-container
       restart: always
       environment:
-        MYSQL_ROOT_PASSWORD: Tebasperro1
+        MYSQL_ROOT_PASSWORD: contraseña
         MYSQL_DATABASE: my-database
       ports:
         - "3306:3306"
