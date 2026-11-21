@@ -266,14 +266,14 @@ Comprobar que se levanta el contenedor de phpmyadmin haciendo docker compose up 
 
 ### Instalación y configuración de PHP-FPM
 
-*   Para ejecutar código PHP y conectarlo con MySQL, creamos la estructura de carpetas en `/opt` (`/opt/php` y `/opt/php/src`) y preparamos una imagen personalizada que incluya los controladores de base de datos.
+*   Para ejecutar código PHP y conectarlo con MySQL, creamos la estructura de carpetas en `/opt` (`/opt/php` y `/opt/php/src`) y preparamos una imagen que incluya los controladores de base de datos.
 
 ```bash
 sudo mkdir -p /opt/php/src
 cd /opt/php
 ```
 
-**1. Creación del `Dockerfile`:**
+**1. Creación del Dockerfile:**
 
 ```dockerfile
 FROM php:8.3-fpm
@@ -293,9 +293,8 @@ DB_USER=root
 DB_PASS=Tebasperro1
 ```
 
+Restringir permisos de lectura/escritura solo al propietario
 ```bash
-# Comprobar contenido y restringir permisos de lectura/escritura solo al propietario
-cat .env
 sudo chmod 600 .env
 ```
 
@@ -320,19 +319,11 @@ services:
 sudo docker compose up -d --build
 sudo docker network connect red_db php-fpm
 ```
-
-**Anotaciones y configuración:**
-
-*   `Dockerfile`: La imagen oficial `php:8.3-fpm` no incluye por defecto las extensiones de MySQL; con `docker-php-ext-install` compilamos `pdo`, `pdo_mysql` y `mysqli`.
-*   `chmod 600 .env`: Protege el archivo de credenciales para que únicamente el usuario propietario pueda leerlo o modificarlo (no debe subirse a Git).
-*   `--build`: Fuerza a Docker a construir la imagen personalizada leyendo el `Dockerfile` local antes de levantar el contenedor.
-*   `docker network connect red_db php-fpm`: Enchufa el nuevo contenedor a la misma red virtual creada en Portainer para que pueda comunicarse con MySQL y NGINX.
-
 ---
 
 ### Integración de NGINX con PHP-FPM
 
-*   Para que NGINX pueda servir el frontend y redirigir las peticiones PHP hacia el contenedor `php-fpm`, modificamos su `docker-compose.yml` y añadimos su archivo de configuración `default.conf` dentro de `/opt/nginx-server`.
+*   Modificamos su `docker-compose.yml` y añadimos su archivo de configuración `default.conf` dentro de `/opt/nginx-server`.
 
 **1. Actualizar volúmenes en `/opt/nginx-server/docker-compose.yml`:**
 
@@ -378,10 +369,3 @@ server {
 ```bash
 sudo docker compose up -d --force-recreate
 ```
-
-**Anotaciones y configuración:**
-
-*   `:ro` (*read-only*): Monta los volúmenes en modo solo lectura para que NGINX pueda leer los archivos sin riesgo de modificarlos.
-*   `location /api/`: Redirige cualquier petición que empiece por `/api/` hacia la carpeta del backend (`/var/www/backend/`).
-*   `fastcgi_pass php-fpm:9000`: Envía los archivos `.php` al contenedor `php-fpm` por el puerto interno `9000` para que los procese.
-*   `--force-recreate`: Obliga a Docker a recrear el contenedor de NGINX para asegurarnos de que carga el nuevo `default.conf` y los volúmenes actualizados.
