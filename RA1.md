@@ -369,3 +369,40 @@ server {
 ```bash
 sudo docker compose up -d --force-recreate
 ```
+
+
+### Despliegue y pruebas de la aplicación de ejemplo
+
+*   Para verificar que NGINX, PHP-FPM y MySQL funcionan correctamente en conjunto, desplegamos una aplicación de prueba con sistema de inicio de sesión (`pagina exemple`).
+
+**1. Transferencia de archivos al servidor:**
+
+*   Mediante **WinSCP** (protocolo `SFTP`, puerto `22`), subimos la carpeta descomprimida `pagina exemple` desde Windows a nuestro directorio personal en Ubuntu (`/home/johnbarrero/`).
+
+**2. Distribución del frontend y backend en `/opt`:**
+
+```bash
+sudo cp -r ~/"pagina exemple"/frontend/* /opt/nginx-server/html/
+sudo cp -r ~/"pagina exemple"/backend/* /opt/php/src/
+```
+
+**3. Importación de la base de datos y creación de usuario:**
+
+*   Editamos el archivo `init.sql` para apuntar a nuestra base de datos (`` `my-database` ``) y añadimos un `INSERT` con nuestras credenciales de usuario (utilizando un hash `bcrypt` en `password_hash`).
+*   Accedemos a **phpMyAdmin** (`http://192.168.147.130:8080`) e importamos el archivo `init.sql` desde la pestaña **Importar**.
+
+```bash
+# Comando opcional para generar un hash bcrypt desde el contenedor PHP
+sudo docker exec php-fpm php -r "echo password_hash('TuContraseña', PASSWORD_BCRYPT) . PHP_EOL;"
+```
+
+**4. Verificación del login:**
+
+*   Accedemos a `http://192.168.147.130/` en el navegador e iniciamos sesión con el usuario recién creado para confirmar que PHP valida las credenciales contra MySQL y muestra el mensaje de bienvenida.
+
+**Anotaciones y configuración:**
+
+*   **Subida previa con WinSCP:** Se transfiere primero a `/home/johnbarrero/` y luego se copia con `sudo` porque la carpeta `/opt` pertenece a `root` y WinSCP no tiene permisos de escritura directa allí.
+*   **Comillas invertidas en SQL:** Como el nombre `my-database` contiene un guion medio, es obligatorio envolverlo entre comillas invertidas (`` `my-database` ``) dentro de `init.sql` para evitar errores de sintaxis (`#1064`).
+*   **Contraseñas con hash:** La tabla `usuarios` no admite contraseñas en texto plano; PHP las valida mediante `password_verify()` contra un hash `bcrypt` (`$2y$...`).
+*   **Reconexión de red:** Si al recrear `nginx-web` se desconecta de `red_db` y entra en bucle (`host not found in upstream "php-fpm"`), se soluciona deteniéndolo (`docker stop nginx-web`), conectándolo (`docker network connect red_db nginx-web`) y arrancándolo de nuevo (`docker start nginx-web`).
