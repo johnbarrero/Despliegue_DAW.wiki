@@ -263,3 +263,125 @@ Comprobar que se levanta el contenedor de phpmyadmin haciendo docker compose up 
 *   `networks`: Dentro de cada servicio, especifica a qué red o redes virtuales se va a enchufar ese contenedor al arrancar.
 *   `external: true`: Le indica al motor de Docker que esta red ya ha sido creada por fuera (en este caso, por usted en Portainer) y que no debe intentar generarla desde cero, sino simplemente buscarla y usarla. 
 *   **Conexion de la red en los contenedores:** Ir a la sección **Containers** en Portainer, entrar en cada contenedor, buscar la sección **Connected networks**, seleccionar la red creada y pulsar **Join network**.
+
+### Instalación y configuración de PHP-FPM
+
+*   Para ejecutar código PHP y conectarlo con MySQL, creamos la estructura de carpetas en `/opt` (`/opt/php` y `/opt/php/src`) y preparamos una imagen personalizada que incluya los controladores de base de datos.
+
+```bash
+sudo mkdir -p /opt/php/src
+cd /opt/php
+```
+
+**1. Creación del `Dockerfile`:**
+
+```dockerfile
+FROM php:8.3-fpm
+RUN docker-php-ext-install pdo pdo_mysql mysqli
+```
+
+**2. Creación y protección del archivo `.env`:**
+
+```bash
+sudo nano .env
+```
+
+```env
+DB_HOST=mysql-container
+DB_NAME=my-database
+DB_USER=root
+DB_PASS=Tebasperro1
+```
+
+```bash
+# Comprobar contenido y restringir permisos de lectura/escritura solo al propietario
+cat .env
+sudo chmod 600 .env
+```
+
+**3. Archivo `docker-compose.yml` (en `/opt/php`):**
+
+```yaml
+services:
+  php:
+    build:
+      context: .
+    container_name: php-fpm
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./src:/var/www/backend
+```
+
+**4. Construcción, despliegue y conexión a la red:**
+
+```bash
+sudo docker compose up -d --build
+sudo docker network connect red_db php-fpm
+```
+
+**Anotaciones y configuración:**
+
+*   `Dockerfile`: La imagen oficial `php:8.3-fpm` no incluye por defecto las extensiones de MySQL; con `docker-php-ext-install` compilamos `pdo`, `pdo_mysql` y `mysqli`.
+*   `chmod 600 .env`: Protege el archivo de credenciales para que únicamente el usuario propietario pueda leerlo o modificarlo (no debe subirse a Git).
+*   `--build`: Fuerza a Docker a construir la imagen personalizada leyendo el `Dockerfile` local antes de levantar el contenedor.
+*   `docker network connect red_db php-fpm`: Enchufa el nuevo contenedor a la misma red virtual creada en Portainer para que pueda comunicarse con MySQL y NGINX.
+
+---
+
+### Integración de NGINX con PHP-FPM
+
+*   Para que NGINX pueda servir el frontend y redirigir las peticiones PHP hacia el contenedor `php-fpm`, modificamos su `docker-compose.yml` y añadimos su archivo de configuración `default.conf` dentro de `/opt/nginx-server`.
+
+**1. Actualizar volúmenes en `/opt/nginx-server/docker-compose.yml`:**
+
+```yaml
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+      - ../php/src:/var/www/backend:ro
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+```
+
+**2. Crear el archivo `/opt/nginx-server/default.conf`:**
+
+```bash
+cd /opt/nginx-server
+sudo nano default.conf
+```
+
+```nginx
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location /api/ {
+        alias /var/www/backend/;
+        try_files $uri =404;
+
+        location ~ \.php$ {
+            fastcgi_pass php-fpm:9000;
+            include fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME $request_filename;
+        }
+    }
+}
+```
+
+**3. Aplicar los cambios y recrear el contenedor:**
+
+```bash
+sudo docker compose up -d --force-recreate
+```
+
+**Anotaciones y configuración:**
+
+*   `:ro` (*read-only*): Monta los volúmenes en modo solo lectura para que NGINX pueda leer los archivos sin riesgo de modificarlos.
+*   `location /api/`: Redirige cualquier petición que empiece por `/api/` hacia la carpeta del backend (`/var/www/backend/`).
+*   `fastcgi_pass php-fpm:9000`: Envía los archivos `.php` al contenedor `php-fpm` por el puerto interno `9000` para que los procese.
+*   `--force-recreate`: Obliga a Docker a recrear el contenedor de NGINX para asegurarnos de que carga el nuevo `default.conf` y los volúmenes actualizados.
