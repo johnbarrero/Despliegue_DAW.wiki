@@ -397,5 +397,5 @@ sudo docker exec php-fpm php -r "echo password_hash('TuContraseña', PASSWORD_BC
 **4. Verificación del login:**
 
 *   Ir a `http://192.168.147.130/` en el navegador e iniciar sesión con el usuario recién creado.
-<img width="1892" height="966" alt="image" src="https://github.com/user-attachments/assets/61b3809b-979f-4eba-b3fc-1c788d5d74c9" />
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/61b3809b-979f-4eba-b3fc-1c788d5d74c9" />
 
