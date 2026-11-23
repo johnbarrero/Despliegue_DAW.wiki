@@ -5,6 +5,7 @@
   * [Instalación nginx](RA1#Instalación-nginx)
   * [Instalación Portainer](RA1#Instalación-Portainer)
   * [Instalación MySQL y phpMyAdmin](RA1#Instalación-MySQL-y-phpMyAdmin)
+  * [Instalación y configuración de PHP-FPM](RA1#Instalación-y-configuración-de-PHP-FPM)
 * [RA2](RA2)
 * [RA3](RA3)
 * [RA4](RA4)
